@@ -143,6 +143,13 @@
     </div>
   </section>
 
+  <!-- ===== SKILLS TICKER ===== -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track" id="tickerTrack">
+      <span>Computer vision</span><b>✦</b><span>Generative AI</span><b>✦</b><span>Data engineering</span><b>✦</b><span>Python</span><b>✦</b><span>PyTorch</span><b>✦</b><span>Grounding DINO</span><b>✦</b><span>OpenCV</span><b>✦</b><span>Streamlit</span><b>✦</b><span>Power BI</span><b>✦</b><span>Prompt engineering</span><b>✦</b><span>Digital marketing</span><b>✦</b>
+    </div>
+  </div>
+
   <!-- ===== WORK ===== -->
   <section class="work" id="work">
     <div class="wrap">
@@ -154,7 +161,7 @@
 
       <div class="work-grid">
 
-        <article class="work-card is-featured reveal" data-cat="cv">
+        <article data-cursor="View" class="work-card is-featured reveal" data-cat="cv">
           <div class="wc-visual" aria-hidden="true">
             <svg viewBox="0 0 400 220" fill="none" stroke="currentColor" stroke-width="1.2" preserveAspectRatio="xMidYMid slice">
               <path d="M30 60V30h30M370 60V30h-30M30 160v30h30M370 160v30h-30"/>
@@ -174,7 +181,7 @@
           </div>
         </article>
 
-        <article class="work-card span-7 reveal" data-cat="health">
+        <article data-cursor="View" class="work-card span-7 reveal" data-cat="health">
           <div class="wc-visual" aria-hidden="true">
             <svg viewBox="0 0 400 220" fill="none" stroke="currentColor" stroke-width="1.2" preserveAspectRatio="xMidYMid slice">
               <path d="M180 70h40v40h40v40h-40v40h-40v-40h-40v-40h40z" class="box-hot"/>
@@ -190,7 +197,7 @@
           </div>
         </article>
 
-        <article class="work-card span-5 reveal" data-cat="nlp">
+        <article data-cursor="View" class="work-card span-5 reveal" data-cat="nlp">
           <div class="wc-visual" aria-hidden="true">
             <svg viewBox="0 0 400 220" fill="none" stroke="currentColor" stroke-width="1.2" preserveAspectRatio="xMidYMid slice">
               <path d="M70 60h200M70 85h260M70 110h170M70 135h230M70 160h140" opacity=".5"/>
@@ -206,7 +213,7 @@
           </div>
         </article>
 
-        <article class="work-card span-5 reveal" data-cat="edge">
+        <article data-cursor="View" class="work-card span-5 reveal" data-cat="edge">
           <div class="wc-visual" aria-hidden="true">
             <svg viewBox="0 0 400 220" fill="none" stroke="currentColor" stroke-width="1.2" preserveAspectRatio="xMidYMid slice">
               <rect x="95" y="80" width="210" height="70" rx="6"/>
@@ -224,7 +231,7 @@
           </div>
         </article>
 
-        <article class="work-card span-7 has-shots reveal" data-cat="game">
+        <article data-cursor="View" class="work-card span-7 has-shots reveal" data-cat="game">
           <div class="wc-shots" aria-hidden="true">
             <img src="assets/projects/kallanum-policeum/04-reveal.jpg" alt="" width="540" height="1169" loading="lazy" decoding="async">
             <img src="assets/projects/kallanum-policeum/01-menu.jpg" alt="" width="540" height="1169" loading="lazy" decoding="async">
@@ -236,7 +243,7 @@
             <p class="wc-desc">The classic Indian paper-chit game as a mobile-first web app: pass one phone around offline, or play on separate phones in online rooms joined by QR code.</p>
             <p class="wc-meta hud">React · TypeScript · Supabase · English + മലയാളം</p>
             <span class="wc-cta hud">View case study <i aria-hidden="true">→</i></span>
-            <a class="wc-play btn btn-solid" href="https://kallanum-policeum.pages.dev/" target="_blank" rel="noopener">Play now <i aria-hidden="true">↗</i></a>
+            <a data-cursor="Play" class="wc-play btn btn-solid" href="https://kallanum-policeum.pages.dev/" target="_blank" rel="noopener">Play now <i aria-hidden="true">↗</i></a>
           </div>
         </article>
 
@@ -442,5 +449,6 @@
 <button class="to-top hud" id="toTop" aria-label="Scroll to top">Top ↑</button>
 
 <script src="js/script.js"></script>
+<script src="js/interactions.js"></script>
 </body>
 </html>
