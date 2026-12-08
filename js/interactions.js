@@ -408,7 +408,133 @@
     });
   })();
 
+  /* ================= Project filters ================= */
+  const FILTERS = [
+    { label: 'All', cats: null },
+    { label: 'Computer vision', cats: ['cv', 'edge'] },
+    { label: 'Machine learning', cats: ['cv', 'nlp', 'edge'] },
+    { label: 'Healthcare', cats: ['health'] },
+    { label: 'Games', cats: ['game'] },
+  ];
+  let applyFilter = () => {};
+  (function projectFilters() {
+    const grid = document.querySelector('.work-grid');
+    if (!grid) return;
+    const cards = [...grid.querySelectorAll('.work-card')];
+    const bar = document.createElement('div');
+    bar.className = 'filter-bar';
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Filter projects');
+    const btns = FILTERS.map((f) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'filter-btn';
+      const n = f.cats ? cards.filter((c) => f.cats.includes(c.dataset.cat)).length : cards.length;
+      b.innerHTML = `${f.label} <span>${n}</span>`;
+      b.addEventListener('click', () => applyFilter(f.label));
+      bar.appendChild(b);
+      return b;
+    });
+    grid.before(bar);
+    applyFilter = (label) => {
+      const f = FILTERS.find((x) => x.label === label) || FILTERS[0];
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(FILTERS[i] === f)));
+      cards.forEach((c) => {
+        const on = !f.cats || f.cats.includes(c.dataset.cat);
+        c.classList.toggle('is-dim', !on);
+        c.querySelectorAll('button, a').forEach((el) => { el.tabIndex = on ? 0 : -1; });
+      });
+    };
+    applyFilter('All');
+  })();
+
+  /* ================= Focus tags jump to related content ================= */
+  (function focusLinks() {
+    const ROUTES = {
+      'computer vision': { filter: 'Computer vision' },
+      'generative ai': { target: '.gen-block' },
+      'digital marketing': { target: '.cap-row:last-child' },
+      'data engineering': { chip: 'Pandas' },
+    };
+    const go = (el) => { el?.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    document.querySelectorAll('.focus-list li').forEach((li) => {
+      const key = li.textContent.trim().toLowerCase();
+      li.setAttribute('role', 'button');
+      li.tabIndex = 0;
+      const run = () => {
+        const r = ROUTES[key] || { chip: li.textContent.trim() };
+        if (r.filter) { applyFilter(r.filter); go(document.getElementById('work')); return; }
+        if (r.target) { const t = document.querySelector(r.target); go(t); t?.classList.add('is-flash'); setTimeout(() => t?.classList.remove('is-flash'), 1400); return; }
+        const chip = [...document.querySelectorAll('.chip')].find((c) => c.textContent.trim().toLowerCase().includes(r.chip.toLowerCase()));
+        if (chip) { go(chip.closest('.toolkit')); setTimeout(() => chip.click(), 450); }
+      };
+      li.addEventListener('click', run);
+      li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); run(); } });
+    });
+  })();
+
+  /* ================= Keyboard shortcuts ================= */
+  (function shortcuts() {
+    const MAP = { 1: '#work', 2: '#about', 3: '#capabilities', 4: '#experience', 5: '#contact' };
+    const panel = document.createElement('div');
+    panel.className = 'kbd-panel';
+    panel.setAttribute('role', 'dialog');
+    panel.setAttribute('aria-label', 'Keyboard shortcuts');
+    panel.hidden = true;
+    panel.innerHTML = '<p class="hud">Keyboard shortcuts</p><ul>' +
+      '<li><kbd>1</kbd>–<kbd>5</kbd> Jump to a section</li>' +
+      '<li><kbd>T</kbd> Back to top</li>' +
+      '<li><kbd>G</kbd> Play Kallanum Policeum</li>' +
+      '<li><kbd>?</kbd> Show / hide this panel</li></ul>';
+    document.body.appendChild(panel);
+    const hint = document.querySelector('.side-status');
+    if (hint) hint.insertAdjacentHTML('beforeend', '<p class="hud kbd-hint">Press <kbd>?</kbd> for shortcuts</p>');
+    const busy = () => document.body.classList.contains('no-scroll');
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '')) return;
+      if (e.key === '?') { panel.hidden = !panel.hidden; return; }
+      if (e.key === 'Escape' && !panel.hidden) { panel.hidden = true; return; }
+      if (busy()) return;
+      const k = e.key.toLowerCase();
+      if (MAP[k]) document.querySelector(MAP[k])?.scrollIntoView({ behavior: 'smooth' });
+      else if (k === 't') window.scrollTo({ top: 0, behavior: 'smooth' });
+      else if (k === 'g') window.open('https://kallanum-policeum.pages.dev/', '_blank', 'noopener');
+    });
+  })();
+
+  /* ================= Big section titles drift with scroll ================= */
+  (function titleDrift() {
+    const titles = [...document.querySelectorAll('.section-title')];
+    let ticking = false;
+    function update() {
+      ticking = false;
+      titles.forEach((t, i) => {
+        const r = t.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const off = (r.top + r.height / 2 - innerHeight / 2) * (i % 2 ? 0.12 : -0.12);
+        t.style.transform = `translate3d(${off.toFixed(1)}px,0,0)`;
+      });
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
+
   if (!finePointer) return;
+
+  /* ================= Tiles glow toward the cursor ================= */
+  document.querySelectorAll('.bento .tile, .about-cols .tile, .gen-grid .tile, .contact-card').forEach((tile) => {
+    const tilt = tile.closest('.bento') && !tile.classList.contains('tile-hero');
+    tile.addEventListener('pointermove', (e) => {
+      const r = tile.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+      tile.style.setProperty('--mx', `${px * 100}%`);
+      tile.style.setProperty('--my', `${py * 100}%`);
+      tile.classList.add('is-glow');
+      if (tilt) tile.style.transform = `perspective(900px) rotateX(${(0.5 - py) * 5}deg) rotateY(${(px - 0.5) * 6}deg)`;
+    });
+    tile.addEventListener('pointerleave', () => { tile.classList.remove('is-glow'); if (tilt) tile.style.transform = ''; });
+  });
 
   /* Section titles re-scramble on hover */
   document.querySelectorAll('.section-title').forEach((t) => t.addEventListener('mouseenter', () => decode(t, 600)));
