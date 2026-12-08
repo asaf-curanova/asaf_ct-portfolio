@@ -25,9 +25,12 @@
 
   /* ================= Kerala time + footer year ================= */
   const timeFmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
+  const dateFmt = new Intl.DateTimeFormat('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   function updateTime() {
     const t = timeFmt.format(new Date());
     document.querySelectorAll('[data-time]').forEach((el) => { el.textContent = t; });
+    const d = dateFmt.format(new Date());
+    document.querySelectorAll('[data-date]').forEach((el) => { el.textContent = d; });
   }
   updateTime();
   setInterval(updateTime, 30000);

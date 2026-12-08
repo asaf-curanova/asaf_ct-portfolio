@@ -91,8 +91,8 @@
   });
 
   /* ================= Hero name reacts to the pointer =================
-     Letters near the cursor narrow (variable-font width axis) and pick up
-     the accent. Narrowing only, so the fitted name can never overflow. */
+     Letters near the cursor thin out (variable-font weight axis) and pick up
+     the accent. Lighter weights are narrower, so the fitted name can never overflow. */
   (function liveName() {
     const inner = document.querySelector('#wordmark .rise > span');
     if (!inner || !finePointer) return;
@@ -114,7 +114,7 @@
         const r = s.getBoundingClientRect();
         const d = Math.hypot(mx - (r.left + r.width / 2), my - (r.top + r.height / 2));
         const t = clamp(1 - d / 260, 0, 1);
-        s.style.fontVariationSettings = `'wdth' ${75 - t * 13}`;
+        s.style.fontVariationSettings = `'opsz' 144, 'wght' ${Math.round(900 - t * 560)}`;
         s.style.color = t > 0.05 ? `color-mix(in srgb, var(--accent) ${Math.round(t * 100)}%, var(--text))` : '';
       });
     }
@@ -133,6 +133,9 @@
     hero.prepend(canvas);
     const ctx = canvas.getContext('2d');
     const small = innerWidth < 700;
+    const rootStyle = getComputedStyle(document.documentElement);
+    const HOT = rootStyle.getPropertyValue('--accent-rgb').trim() || '200,54,29';
+    const INK = rootStyle.getPropertyValue('--ink-rgb').trim() || '22,20,18';
     const GAP = small ? 24 : 28, R = small ? 110 : 170;
     let w = 0, h = 0, dots = [], px = -9999, py = -9999, ex = -9999, ey = -9999, running = true;
     function resize() {
@@ -169,7 +172,7 @@
         if (k) { const push = k * k * 26; x += (dx / (d || 1)) * push; y += (dy / (d || 1)) * push; }
         const wave = 0.5 + 0.5 * Math.sin(time * 1.1 + dots[i] * 0.012 + dots[i + 1] * 0.018);
         const a = 0.07 + wave * 0.07 + k * 0.75;
-        ctx.fillStyle = k > 0.05 ? `rgba(124,92,255,${a})` : `rgba(237,237,237,${a})`;
+        ctx.fillStyle = k > 0.05 ? `rgba(${HOT},${a})` : `rgba(${INK},${a * 0.9})`;
         ctx.beginPath();
         ctx.arc(x, y, 0.9 + k * 1.8, 0, 6.2832);
         ctx.fill();
