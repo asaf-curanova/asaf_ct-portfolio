@@ -123,6 +123,172 @@
     hero.addEventListener('pointerleave', () => { mx = my = -9999; if (!raf) raf = requestAnimationFrame(paint); });
   })();
 
+  /* ================= Hero dot field (pointer + touch) ================= */
+  (function dotField() {
+    const hero = document.querySelector('.hero');
+    if (!hero) return;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'hero-field';
+    canvas.setAttribute('aria-hidden', 'true');
+    hero.prepend(canvas);
+    const ctx = canvas.getContext('2d');
+    const small = innerWidth < 700;
+    const GAP = small ? 24 : 28, R = small ? 110 : 170;
+    let w = 0, h = 0, dots = [], px = -9999, py = -9999, ex = -9999, ey = -9999, running = true;
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      w = hero.clientWidth; h = hero.clientHeight;
+      canvas.width = w * dpr; canvas.height = h * dpr;
+      canvas.style.width = w + 'px'; canvas.style.height = h + 'px';
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dots = [];
+      for (let y = GAP / 2; y < h; y += GAP) for (let x = GAP / 2; x < w; x += GAP) dots.push(x, y);
+    }
+    resize();
+    addEventListener('resize', resize);
+    const setPt = (cx, cy) => { const r = hero.getBoundingClientRect(); px = cx - r.left; py = cy - r.top; };
+    const clear = () => { px = py = -9999; };
+    hero.addEventListener('pointermove', (e) => setPt(e.clientX, e.clientY));
+    hero.addEventListener('pointerleave', clear);
+    hero.addEventListener('touchstart', (e) => setPt(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    hero.addEventListener('touchmove', (e) => setPt(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+    hero.addEventListener('touchend', clear, { passive: true });
+    new IntersectionObserver(([en]) => { running = en.isIntersecting; }).observe(hero);
+    function frame(t) {
+      requestAnimationFrame(frame);
+      if (!running) return;
+      if (px < -9000) { ex = px; ey = py; }
+      else if (ex < -9000) { ex = px; ey = py; }
+      else { ex += (px - ex) * 0.18; ey += (py - ey) * 0.18; }
+      ctx.clearRect(0, 0, w, h);
+      const time = t / 1000;
+      for (let i = 0; i < dots.length; i += 2) {
+        let x = dots[i], y = dots[i + 1];
+        const dx = x - ex, dy = y - ey, d = Math.hypot(dx, dy);
+        const k = d < R ? 1 - d / R : 0;
+        if (k) { const push = k * k * 26; x += (dx / (d || 1)) * push; y += (dy / (d || 1)) * push; }
+        const wave = 0.5 + 0.5 * Math.sin(time * 1.1 + dots[i] * 0.012 + dots[i + 1] * 0.018);
+        const a = 0.07 + wave * 0.07 + k * 0.75;
+        ctx.fillStyle = k > 0.05 ? `rgba(124,92,255,${a})` : `rgba(237,237,237,${a})`;
+        ctx.beginPath();
+        ctx.arc(x, y, 0.9 + k * 1.8, 0, 6.2832);
+        ctx.fill();
+      }
+    }
+    requestAnimationFrame(frame);
+  })();
+
+  /* ================= About statement lights up as you read ================= */
+  (function readScrub() {
+    const el = document.querySelector('.about-statement');
+    if (!el) return;
+    const words = el.textContent.trim().split(/\s+/);
+    el.textContent = '';
+    const spans = words.map((wd, i) => {
+      const s = document.createElement('span');
+      s.className = 'sw';
+      s.textContent = wd;
+      el.appendChild(s);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(' '));
+      return s;
+    });
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const r = el.getBoundingClientRect();
+      const p = clamp((innerHeight * 0.88 - r.top) / (innerHeight * 0.5 + r.height * 0.5), 0, 1);
+      const lit = Math.round(p * spans.length);
+      spans.forEach((s, i) => s.classList.toggle('is-lit', i < lit));
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
+
+  /* ================= Contact headline: letters jump on hover / tap ================= */
+  (function bouncyTitle() {
+    const el = document.querySelector('.contact-title');
+    if (!el) return;
+    const labelSrc = el.cloneNode(true);
+    labelSrc.querySelectorAll('br').forEach((b) => b.replaceWith(' '));
+    el.setAttribute('aria-label', labelSrc.textContent.replace(/\s+/g, ' ').trim());
+    const frag = document.createDocumentFragment();
+    [...el.childNodes].forEach((node) => {
+      if (node.nodeType !== 3) { frag.appendChild(node.cloneNode(true)); return; }
+      node.textContent.split(/(\s+)/).forEach((part) => {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        const word = document.createElement('span');
+        word.className = 'ct-word';
+        word.setAttribute('aria-hidden', 'true');
+        [...part].forEach((c) => {
+          const ch = document.createElement('span');
+          ch.className = 'ct-char';
+          ch.textContent = c;
+          word.appendChild(ch);
+        });
+        frag.appendChild(word);
+      });
+    });
+    el.textContent = '';
+    el.appendChild(frag);
+    const pop = (ch) => {
+      if (!ch || !ch.classList || !ch.classList.contains('ct-char') || ch.classList.contains('is-pop')) return;
+      ch.classList.add('is-pop');
+      ch.addEventListener('animationend', () => ch.classList.remove('is-pop'), { once: true });
+    };
+    el.addEventListener('pointerover', (e) => pop(e.target));
+    el.addEventListener('touchmove', (e) => {
+      const t = e.touches[0];
+      pop(document.elementFromPoint(t.clientX, t.clientY));
+    }, { passive: true });
+  })();
+
+  /* ================= Live section label next to the logo ================= */
+  (function sectionLabel() {
+    const mark = document.querySelector('.nav-mark');
+    if (!mark) return;
+    const tag = document.createElement('span');
+    tag.className = 'nav-section hud';
+    tag.setAttribute('aria-hidden', 'true');
+    mark.after(tag);
+    const show = (text) => {
+      if (tag.dataset.text === text) return;
+      tag.dataset.text = text;
+      tag.classList.remove('is-in');
+      void tag.offsetWidth;
+      tag.textContent = text ? '/ ' + text : '';
+      if (text) tag.classList.add('is-in');
+    };
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        if (en.target.id === 'top') { show(''); return; }
+        const raw = en.target.querySelector('.hud')?.textContent || '';
+        show(raw.replace(/\s*—\s*/, ' ').trim());
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('section[id]').forEach((s) => io.observe(s));
+  })();
+
+  /* ================= Click / tap sparks ================= */
+  document.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0) return;
+    const N = 8;
+    for (let i = 0; i < N; i++) {
+      const s = document.createElement('i');
+      s.className = 'spark';
+      s.style.left = e.clientX + 'px';
+      s.style.top = e.clientY + 'px';
+      document.body.appendChild(s);
+      const ang = (i / N) * Math.PI * 2 + Math.random() * 0.4;
+      const dist = 26 + Math.random() * 22;
+      s.animate([
+        { transform: 'translate(-50%,-50%) scale(1)', opacity: 1 },
+        { transform: `translate(calc(-50% + ${Math.cos(ang) * dist}px), calc(-50% + ${Math.sin(ang) * dist}px)) scale(.2)`, opacity: 0 },
+      ], { duration: 520, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => s.remove();
+    }
+  }, { passive: true });
+
   if (!finePointer) return;
 
   /* ================= Card spotlight + tilt ================= */

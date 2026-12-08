@@ -388,3 +388,26 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 801; pointer-even
   .ticker-track { flex-wrap: wrap; width: auto; padding: 0 var(--gutter); row-gap: 8px; }
   .scroll-progress, .cursor-ring { display: none; }
 }
+
+/* ---------- Interaction layer, round 2 ---------- */
+.hero-field { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.hero-top, .hero-grid { position: relative; z-index: 1; }
+
+.about-statement .sw { color: var(--faint); transition: color .4s ease; }
+.about-statement .sw.is-lit { color: var(--text); }
+
+.ct-word { display: inline-block; white-space: nowrap; }
+.ct-char { display: inline-block; cursor: default; }
+.ct-char.is-pop { animation: ct-pop .6s var(--ease); }
+@keyframes ct-pop {
+  0% { transform: translateY(0); color: var(--text); }
+  35% { transform: translateY(-0.18em) rotate(-4deg); color: var(--accent); }
+  100% { transform: translateY(0); color: var(--text); }
+}
+
+.nav-section { margin-left: -18px; color: var(--muted); white-space: nowrap; overflow: hidden; }
+.nav-section.is-in { animation: nav-section-in .5s var(--ease); }
+@keyframes nav-section-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 420px) { .nav-section { font-size: 10px; } }
+
+.spark { position: fixed; z-index: 3100; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); pointer-events: none; }
