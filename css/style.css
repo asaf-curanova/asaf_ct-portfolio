@@ -325,3 +325,24 @@ section { padding: var(--section) 0; position: relative; }
 .hero-side a i { font-style: normal; }
 .hero-side a:hover { color: var(--text); border-color: var(--accent); }
 .js .hero-side > span { transition-delay: .56s; }
+
+/* Work card with real app screenshots (Kallanum Policeum) */
+.wc-shots { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.wc-shots img { position: absolute; top: 22px; width: clamp(84px, 8.6vw, 118px); height: auto; border-radius: 12px; border: 1px solid var(--line-strong); box-shadow: 0 18px 40px rgba(0,0,0,.45); transition: transform 1s var(--ease); }
+.wc-shots img:nth-child(1) { right: 8%; transform: rotate(7deg) translateY(18px); }
+.wc-shots img:nth-child(2) { right: 26%; z-index: 1; }
+.wc-shots img:nth-child(3) { right: 44%; transform: rotate(-7deg) translateY(18px); }
+.work-card:hover .wc-shots img:nth-child(1), .work-card:focus-within .wc-shots img:nth-child(1) { transform: rotate(10deg) translate(12px, 10px); }
+.work-card:hover .wc-shots img:nth-child(2), .work-card:focus-within .wc-shots img:nth-child(2) { transform: translateY(-8px); }
+.work-card:hover .wc-shots img:nth-child(3), .work-card:focus-within .wc-shots img:nth-child(3) { transform: rotate(-10deg) translate(-12px, 10px); }
+.has-shots { min-height: 600px; }
+.wc-play { position: relative; z-index: 4; margin-top: 16px; min-height: 40px; padding: 0 16px; font-size: 12.5px; }
+.has-shots .wc-cta { margin-right: 14px; }
+.po-link { margin: 0 0 40px; }
+@media (max-width: 700px) {
+  .has-shots { min-height: 660px; }
+  .wc-shots img { width: 84px; top: 52px; }
+  .wc-shots img:nth-child(1) { right: 6%; }
+  .wc-shots img:nth-child(2) { right: 34%; }
+  .wc-shots img:nth-child(3) { right: 62%; }
+}
