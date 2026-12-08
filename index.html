@@ -8,7 +8,7 @@
 <meta name="keywords" content="Asaf CT, Mohammed Asaf CT, Creative Technologist, AI Data Engineer, AI/ML, Computer Vision, Generative AI, Kerala, Portfolio">
 <meta name="author" content="Asaf CT">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta name="theme-color" content="#f1ebdf">
+<meta name="theme-color" content="#ecebf3">
 <link rel="canonical" href="https://asafct-portfolio.pages.dev/">
 
 <meta property="og:type" content="website">
@@ -35,7 +35,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500..800&family=DM+Sans:opsz,wght@9..40,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
 
 <script type="application/ld+json">
@@ -63,30 +63,11 @@
 
 <a class="skip-link" href="#main">Skip to content</a>
 
-<!-- Loader: short HUD-style counter -->
-<div class="loader" id="loader" aria-hidden="true">
-  <span class="hud">Going to press — Asaf CT</span>
-  <span class="loader-count" id="loaderCount">000</span>
-  <span class="loader-line"><i id="loaderLine"></i></span>
-</div>
-
-<div class="frame" aria-hidden="true"></div>
-
-<!-- ===== Navigation ===== -->
+<!-- ===== Mobile top bar (hidden on wide screens, where the sidebar takes over) ===== -->
 <header class="nav" id="nav">
   <div class="nav-inner">
-    <a href="#top" class="nav-mark" aria-label="Asaf — back to top">ASAF<span>.</span></a>
-
-    <nav class="nav-links" aria-label="Primary">
-      <a href="#work" data-nav>Work</a>
-      <a href="#about" data-nav>About</a>
-      <a href="#capabilities" data-nav>Capabilities</a>
-      <a href="#experience" data-nav>Experience</a>
-      <a href="#contact" data-nav>Contact</a>
-    </nav>
-
+    <a href="#top" class="nav-mark" aria-label="Asaf — back to top">asaf<span>●</span></a>
     <a href="#contact" class="btn btn-solid nav-cta">Let's work together</a>
-
     <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
       <span></span><span></span>
     </button>
@@ -102,35 +83,67 @@
   <p class="hud mobile-menu-time">Kerala, IN · <span data-time>--:--</span></p>
 </nav>
 
-<main id="main">
+<div class="shell">
 
-  <!-- ===== HERO ===== -->
-  <section class="hero" id="top">
-    <div class="hero-top">
-      <p class="hud hero-eyebrow rise"><span><b>Portfolio · Kerala edition</b><b data-date>2026</b><b>Free edition · <span data-time>--:--</span> IST</b></span></p>
-      <h1 class="wordmark" id="wordmark">
-        <span class="rise"><span>Mohammed Asaf CT</span></span>
-      </h1>
+  <!-- ===== Sidebar ===== -->
+  <aside class="side" aria-label="Profile and navigation">
+    <a href="#top" class="side-mark" aria-label="Back to top">asaf<span>●</span></a>
+
+    <div class="side-id">
+      <p class="side-name">Mohammed Asaf CT</p>
+      <p class="side-role">AI Data Engineer · Creative Technologist</p>
     </div>
-    <div class="hero-grid">
-      <div class="hero-main">
-        <p class="hero-role rise"><span>Creative Technologist</span></p>
-        <p class="hero-desc rise"><span>
+
+    <nav class="side-nav" aria-label="Primary">
+      <a href="#work" data-nav><span>01</span>Work</a>
+      <a href="#about" data-nav><span>02</span>About</a>
+      <a href="#capabilities" data-nav><span>03</span>Capabilities</a>
+      <a href="#experience" data-nav><span>04</span>Experience</a>
+      <a href="#contact" data-nav><span>05</span>Contact</a>
+    </nav>
+
+    <div class="side-status">
+      <p class="hud"><i class="dot" aria-hidden="true"></i> Kerala, IN · <span data-time>--:--</span></p>
+      <p class="hud" data-date>2026</p>
+    </div>
+
+    <div class="side-actions">
+      <a href="#contact" class="btn btn-solid">Let's work together <i aria-hidden="true">→</i></a>
+      <div class="side-links">
+        <a href="https://in.linkedin.com/in/mohammed-asaf-ct-40b7132b4" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a href="https://github.com/asafct2003" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="assets/Mohammed_Asaf_CT_CV.pdf" download>Résumé ↓</a>
+      </div>
+    </div>
+  </aside>
+
+  <main id="main" class="content">
+
+    <!-- ===== HERO: bento ===== -->
+    <section class="hero bento" id="top" aria-label="Introduction">
+
+      <div class="tile tile-hero">
+        <p class="hud hero-eyebrow">Portfolio · 2026</p>
+        <h1 class="wordmark" id="wordmark"><span class="rise"><span>Mohammed Asaf CT</span></span></h1>
+        <p class="hero-role">Creative Technologist</p>
+        <p class="hero-desc">
           AI/ML engineer with a designer's eye. I build computer vision systems, data pipelines and
           generative visuals that have to work in the real world, not just in a notebook.
-        </span></p>
-        <div class="hero-actions rise"><span>
+        </p>
+        <div class="hero-actions">
           <a href="#work" class="btn btn-solid">Explore my work <i aria-hidden="true">↓</i></a>
           <a href="#contact" class="btn btn-line">Let's work together <i aria-hidden="true">→</i></a>
-        </span></div>
-        <p class="hero-side rise"><span>
-          <span class="hud">Side project</span>
-          <a href="https://kallanum-policeum.pages.dev/" target="_blank" rel="noopener">Play Kallanum Policeum <i aria-hidden="true">↗</i></a>
-        </span></p>
+        </div>
       </div>
 
-      <aside class="spec rise" aria-label="At a glance">
-        <div class="spec-head hud"><span>Spec sheet</span><span>2026</span></div>
+      <div class="tile tile-now">
+        <p class="hud">Currently</p>
+        <p class="tile-big">AI Data Engineer &amp; Digital Marketing</p>
+        <p class="tile-sub"><a href="https://curanova.ai" target="_blank" rel="noopener">CuraNova Global Med</a> · Kerala</p>
+      </div>
+
+      <aside class="tile tile-spec spec" aria-label="At a glance">
+        <p class="hud spec-head">At a glance</p>
         <dl class="spec-list">
           <div><dt class="hud">Role</dt><dd>AI Data Engineer</dd></div>
           <div><dt class="hud">Employer</dt><dd>CuraNova Global Med</dd></div>
@@ -140,20 +153,23 @@
           <div><dt class="hud">Base</dt><dd>Kerala, IN · <span data-time>--:--</span></dd></div>
         </dl>
       </aside>
-    </div>
-  </section>
 
-  <!-- ===== SKILLS TICKER ===== -->
-  <div class="ticker" aria-hidden="true">
-    <span class="ticker-label">On the wire</span>
-    <div class="ticker-track" id="tickerTrack">
-      <span>Computer vision</span><b>■</b><span>Generative AI</span><b>■</b><span>Data engineering</span><b>■</b><span>Python</span><b>■</b><span>PyTorch</span><b>■</b><span>Grounding DINO</span><b>■</b><span>OpenCV</span><b>■</b><span>Streamlit</span><b>■</b><span>Power BI</span><b>■</b><span>Prompt engineering</span><b>■</b><span>Digital marketing</span><b>■</b>
-    </div>
-  </div>
+      <a class="tile tile-game" href="https://kallanum-policeum.pages.dev/" target="_blank" rel="noopener" data-cursor="Play">
+        <span class="hud">Side project · Game</span>
+        <span class="tile-big">Play Kallanum Policeum <i aria-hidden="true">↗</i></span>
+        <img src="assets/projects/kallanum-policeum/01-menu.jpg" alt="" width="540" height="1169">
+      </a>
 
-  <!-- ===== WORK ===== -->
-  <section class="work" id="work">
-    <div class="wrap">
+      <div class="tile tile-focus">
+        <p class="hud">Focus areas</p>
+        <ul class="focus-list">
+          <li>Computer vision</li><li>Generative AI</li><li>Data engineering</li><li>Python</li><li>PyTorch</li><li>Grounding DINO</li><li>OpenCV</li><li>Streamlit</li><li>Power BI</li><li>Prompt engineering</li><li>Digital marketing</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== WORK ===== -->
+    <section class="work" id="work">
       <header class="section-head reveal">
         <p class="hud">01 — Selected work</p>
         <h2 class="section-title">Projects</h2>
@@ -253,87 +269,83 @@
           <p>Case-study visuals are shared only where client approval allows. Each project opens with the full problem, approach and result.</p>
         </aside>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== ABOUT ===== -->
-  <section class="about" id="about">
-    <div class="wrap">
+    <!-- ===== ABOUT ===== -->
+    <section class="about" id="about">
       <header class="section-head reveal">
         <p class="hud">02 — About</p>
         <h2 class="section-title">Background</h2>
       </header>
 
       <div class="about-grid">
-        <p class="about-statement reveal">
+        <p class="about-statement tile reveal">
           I build at the intersection of technology, artificial intelligence and visual creativity.
         </p>
-        <div class="about-copy reveal">
+        <div class="about-copy tile reveal">
           <p>I started in data — spreadsheets, Power BI dashboards, cloud pipelines — then moved into machine learning and computer vision systems built to survive real conditions.</p>
           <p>In parallel I direct generative AI image and video work for brands. Today both tracks meet in healthcare technology at CuraNova Global Med, where I also work with the digital marketing team.</p>
         </div>
       </div>
 
       <div class="about-cols">
-        <div class="about-col reveal">
+        <div class="about-col tile reveal">
           <p class="hud">Education</p>
           <p class="about-main">B.Tech, Computer Science &amp; Engineering</p>
           <p class="about-sub">Eranad Knowledge City Technical Campus · 2021 – 2025</p>
         </div>
-        <div class="about-col reveal">
+        <div class="about-col tile reveal">
           <p class="hud">Currently</p>
           <p class="about-main">AI Data Engineer</p>
           <p class="about-sub">CuraNova Global Med · AI/ML initiatives and Hospital Information System software.</p>
         </div>
-        <div class="about-col reveal">
+        <div class="about-col tile reveal">
           <p class="hud">Creative practice</p>
           <p class="about-main">AI image &amp; video</p>
           <p class="about-sub">Prompt engineering and visual storytelling for brand work at Peblo.</p>
         </div>
       </div>
 
-      <ul class="cert-list reveal" aria-label="Certifications">
+      <ul class="cert-list tile reveal" aria-label="Certifications">
         <li><span class="hud">Cert</span><span>NSDC Certified AI &amp; ML Program</span><em>Aesthetix Edu-Tech</em></li>
         <li><span class="hud">Cert</span><span>Building Data Analytics Application with Cloud</span><em>Edunet Foundation · 2023–24</em></li>
         <li><span class="hud">Cert</span><span>NASA International Space Apps Challenge</span><em>Galactic Problem Solver · Oct 2024</em></li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== CAPABILITIES ===== -->
-  <section class="capabilities" id="capabilities">
-    <div class="wrap">
+    <!-- ===== CAPABILITIES ===== -->
+    <section class="capabilities" id="capabilities">
       <header class="section-head reveal">
         <p class="hud">03 — Capabilities</p>
         <h2 class="section-title">What I build</h2>
       </header>
 
       <ol class="cap-list">
-        <li class="cap-row reveal">
+        <li class="cap-row tile reveal">
           <span class="hud cap-num">01</span>
           <h3>Computer vision systems</h3>
           <p>Detection and OCR pipelines that have to work outside a notebook: zero-shot CCTV verification, license-plate recognition on a Raspberry Pi.</p>
           <p class="cap-tags hud">Grounding DINO · OpenCV · Tesseract OCR</p>
         </li>
-        <li class="cap-row reveal">
+        <li class="cap-row tile reveal">
           <span class="hud cap-num">02</span>
           <h3>Data &amp; ML pipelines</h3>
           <p>Pandas pipelines, model training and evaluation, and reporting dashboards — from raw records to decisions.</p>
           <p class="cap-tags hud">Pandas · Scikit-learn · TensorFlow · PyTorch · Power BI</p>
         </li>
-        <li class="cap-row reveal">
+        <li class="cap-row tile reveal">
           <span class="hud cap-num">03</span>
           <h3>Generative AI visuals</h3>
           <p>AI image and video generation for brand work, with prompt engineering for consistent characters, scenes and styles.</p>
           <p class="cap-tags hud">Midjourney · Leonardo AI · VEO 3 · Prompt engineering</p>
         </li>
-        <li class="cap-row reveal">
+        <li class="cap-row tile reveal">
           <span class="hud cap-num">04</span>
           <h3>Healthcare &amp; web software</h3>
           <p>Hospital Information System development and Streamlit tools that non-technical users can trust.</p>
           <p class="cap-tags hud">HIS development · Streamlit · Python · HTML</p>
         </li>
-        <li class="cap-row reveal">
+        <li class="cap-row tile reveal">
           <span class="hud cap-num">05</span>
           <h3>Digital marketing</h3>
           <p>Part of the digital marketing team, bringing generative AI visuals and a data-minded approach to marketing work.</p>
@@ -344,32 +356,30 @@
       <div class="gen-block reveal">
         <p class="hud">Generative AI practice</p>
         <div class="gen-grid">
-          <div><span class="hud">01</span><h4>AI image generation</h4><p>Directed AI-generated images for creative and brand-focused projects at Peblo.</p></div>
-          <div><span class="hud">02</span><h4>AI video generation</h4><p>Produced AI video with a focus on visual storytelling and pacing.</p></div>
-          <div><span class="hud">03</span><h4>Prompt engineering</h4><p>Refined prompts to keep characters, scenes and styles consistent across deliverables.</p></div>
-          <div><span class="hud">04</span><h4>Character consistency</h4><p>Kept a character recognizable across dozens of frames and angles.</p></div>
-          <div><span class="hud">05</span><h4>Visual storytelling</h4><p>Sequenced AI-generated visuals into coherent narratives for brand briefs.</p></div>
-          <div><span class="hud">06</span><h4>Image enhancement</h4><p>Cleaned up and upscaled AI output into production-ready assets.</p></div>
+          <div class="tile"><span class="hud">01</span><h4>AI image generation</h4><p>Directed AI-generated images for creative and brand-focused projects at Peblo.</p></div>
+          <div class="tile"><span class="hud">02</span><h4>AI video generation</h4><p>Produced AI video with a focus on visual storytelling and pacing.</p></div>
+          <div class="tile"><span class="hud">03</span><h4>Prompt engineering</h4><p>Refined prompts to keep characters, scenes and styles consistent across deliverables.</p></div>
+          <div class="tile"><span class="hud">04</span><h4>Character consistency</h4><p>Kept a character recognizable across dozens of frames and angles.</p></div>
+          <div class="tile"><span class="hud">05</span><h4>Visual storytelling</h4><p>Sequenced AI-generated visuals into coherent narratives for brand briefs.</p></div>
+          <div class="tile"><span class="hud">06</span><h4>Image enhancement</h4><p>Cleaned up and upscaled AI output into production-ready assets.</p></div>
         </div>
       </div>
 
-      <div class="toolkit reveal" id="skills">
+      <div class="toolkit tile reveal" id="skills">
         <p class="hud">Toolkit — hover or tap a skill to see where it was used</p>
         <div class="skills-grid" id="skillsGrid"></div>
         <p class="skill-detail" id="skillDetail"><b id="skillDetailTitle">Select a skill</b> <span id="skillDetailText">to see real project context.</span></p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== EXPERIENCE ===== -->
-  <section class="experience" id="experience">
-    <div class="wrap">
+    <!-- ===== EXPERIENCE ===== -->
+    <section class="experience" id="experience">
       <header class="section-head reveal">
         <p class="hud">04 — Experience</p>
         <h2 class="section-title">Career</h2>
       </header>
 
-      <ol class="exp-list">
+      <ol class="exp-list tile">
         <li class="exp-row reveal">
           <span class="hud exp-date">Jun 2026 — Now</span>
           <div class="exp-main"><h3>AI Data Engineer<br>&amp; Digital Marketing</h3><p class="exp-org"><a href="https://curanova.ai" target="_blank" rel="noopener">CuraNova Global Med LLP</a> · Kerala · Full-time</p></div>
@@ -396,40 +406,38 @@
           <p class="exp-desc">Analyzed 10,000+ records (+25% decision efficiency) and built automated KPI pipelines that shortened reporting cycles by 40%.</p>
         </li>
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <!-- ===== CONTACT ===== -->
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <p class="hud reveal">05 — Contact</p>
-      <h2 class="contact-title reveal">Let's work<br>together.</h2>
-      <p class="contact-sub reveal">Have a project, collaboration or opportunity in mind? Send a note — I reply to every message.</p>
-      <a class="contact-mail reveal" href="mailto:asafctofficial@gmail.com">asafctofficial@gmail.com <i aria-hidden="true">↗</i></a>
-      <div class="contact-actions reveal">
-        <a class="btn btn-solid" href="mailto:asafctofficial@gmail.com">Email me</a>
-        <a class="btn btn-line" href="assets/Mohammed_Asaf_CT_CV.pdf" download>Download résumé <i aria-hidden="true">↓</i></a>
-        <a class="btn btn-line" href="https://in.linkedin.com/in/mohammed-asaf-ct-40b7132b4" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
-        <a class="btn btn-line" href="https://github.com/asafct2003" target="_blank" rel="noopener">GitHub <i aria-hidden="true">↗</i></a>
+    <!-- ===== CONTACT ===== -->
+    <section class="contact" id="contact">
+      <div class="contact-card tile">
+        <p class="hud reveal">05 — Contact</p>
+        <h2 class="contact-title reveal">Let's work<br>together.</h2>
+        <p class="contact-sub reveal">Have a project, collaboration or opportunity in mind? Send a note — I reply to every message.</p>
+        <a class="contact-mail reveal" href="mailto:asafctofficial@gmail.com">asafctofficial@gmail.com <i aria-hidden="true">↗</i></a>
+        <div class="contact-actions reveal">
+          <a class="btn btn-solid" href="mailto:asafctofficial@gmail.com">Email me</a>
+          <a class="btn btn-line" href="assets/Mohammed_Asaf_CT_CV.pdf" download>Download résumé <i aria-hidden="true">↓</i></a>
+          <a class="btn btn-line" href="https://in.linkedin.com/in/mohammed-asaf-ct-40b7132b4" target="_blank" rel="noopener">LinkedIn <i aria-hidden="true">↗</i></a>
+          <a class="btn btn-line" href="https://github.com/asafct2003" target="_blank" rel="noopener">GitHub <i aria-hidden="true">↗</i></a>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
-
-<!-- Bottom bar -->
-<footer class="bar">
-  <div class="bar-inner">
-    <div class="bar-brand"><strong>ASAF</strong><span>Creative Technologist</span></div>
-    <p class="hud bar-copy">© <span id="footerYear">2026</span> Asaf · Kerala, IN · <span data-time>--:--</span></p>
-    <div class="bar-links hud">
-      <a href="mailto:asafctofficial@gmail.com">asafctofficial@gmail.com</a>
-      <a href="https://in.linkedin.com/in/mohammed-asaf-ct-40b7132b4" target="_blank" rel="noopener">LinkedIn</a>
-      <a href="https://github.com/asafct2003" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://kallanum-policeum.pages.dev/" target="_blank" rel="noopener">Game ↗</a>
-    </div>
-  </div>
-</footer>
+    <footer class="bar">
+      <div class="bar-inner">
+        <div class="bar-brand"><strong>asaf<span>●</span></strong><span>Creative Technologist</span></div>
+        <p class="hud bar-copy">© <span id="footerYear">2026</span> Asaf · Kerala, IN · <span data-time>--:--</span></p>
+        <div class="bar-links hud">
+          <a href="mailto:asafctofficial@gmail.com">asafctofficial@gmail.com</a>
+          <a href="https://in.linkedin.com/in/mohammed-asaf-ct-40b7132b4" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/asafct2003" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://kallanum-policeum.pages.dev/" target="_blank" rel="noopener">Game ↗</a>
+        </div>
+      </div>
+    </footer>
+  </main>
+</div>
 
 <!-- ===== Project detail overlay ===== -->
 <div class="overlay" id="projectOverlay" aria-hidden="true">

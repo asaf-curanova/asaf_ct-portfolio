@@ -125,7 +125,7 @@
 
   /* ================= Hero dot field (pointer + touch) ================= */
   (function dotField() {
-    const hero = document.querySelector('.hero');
+    const hero = document.querySelector('.tile-hero') || document.querySelector('.hero');
     if (!hero) return;
     const canvas = document.createElement('canvas');
     canvas.className = 'hero-field';
