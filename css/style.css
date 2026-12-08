@@ -317,3 +317,11 @@ section { padding: var(--section) 0; position: relative; }
 .to-top.is-visible { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
 .to-top:hover { color: var(--text); border-color: var(--accent); }
 @media (max-width: 700px) { .to-top { right: 16px; bottom: 16px; } }
+
+/* Quiet link to the side-project game */
+.hero-side { margin-top: 22px; font-size: 14px; }
+.hero-side > span, .js .hero-side.rise > span { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; }
+.hero-side a { color: var(--muted); border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; transition: color .2s ease, border-color .2s ease; }
+.hero-side a i { font-style: normal; }
+.hero-side a:hover { color: var(--text); border-color: var(--accent); }
+.js .hero-side > span { transition-delay: .56s; }
