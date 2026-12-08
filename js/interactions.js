@@ -289,7 +289,126 @@
     }
   }, { passive: true });
 
+  /* ================= Experience timeline fills as you scroll ================= */
+  (function timeline() {
+    const list = document.querySelector('.exp-list');
+    if (!list) return;
+    const rail = document.createElement('span');
+    rail.className = 'exp-rail';
+    rail.setAttribute('aria-hidden', 'true');
+    rail.innerHTML = '<i></i>';
+    list.prepend(rail);
+    const fill = rail.firstChild;
+    const rows = [...list.querySelectorAll('.exp-row')];
+    let ticking = false;
+    function update() {
+      ticking = false;
+      const r = list.getBoundingClientRect();
+      const line = innerHeight * 0.6;
+      const p = clamp((line - r.top) / r.height, 0, 1);
+      fill.style.transform = `scaleY(${p})`;
+      rows.forEach((row) => row.classList.toggle('is-passed', row.getBoundingClientRect().top + 30 < line));
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+  })();
+
+  /* ================= Skill details type themselves out ================= */
+  (function typewriter() {
+    const out = document.getElementById('skillDetailText');
+    if (!out) return;
+    // Observer callbacks run after the fact, so ignore any text we wrote ourselves.
+    let written = out.textContent, timer = 0;
+    const write = (t) => { written = t; out.textContent = t; };
+    new MutationObserver(() => {
+      if (out.textContent === written) return;
+      const full = out.textContent;
+      clearInterval(timer);
+      let i = 0;
+      write('');
+      out.classList.add('is-typing');
+      timer = setInterval(() => {
+        i = Math.min(full.length, i + 2);
+        write(full.slice(0, i));
+        if (i >= full.length) { clearInterval(timer); out.classList.remove('is-typing'); }
+      }, 14);
+    }).observe(out, { childList: true, characterData: true, subtree: true });
+  })();
+
+  /* ================= Project visuals drift (parallax) ================= */
+  (function parallax() {
+    const layers = [...document.querySelectorAll('.work-card .wc-visual svg, .work-card .wc-shots')];
+    if (!layers.length) return;
+    let ticking = false;
+    function update() {
+      ticking = false;
+      layers.forEach((el) => {
+        const r = el.parentElement.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > innerHeight) return;
+        const off = (r.top + r.height / 2 - innerHeight / 2) * -0.07;
+        el.style.transform = `translate3d(0, ${off.toFixed(1)}px, 0)`;
+      });
+    }
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  })();
+
+  /* ================= Back-to-top progress ring ================= */
+  (function topRing() {
+    const btn = document.getElementById('toTop');
+    if (!btn) return;
+    btn.insertAdjacentHTML('beforeend', '<svg class="to-top-ring" aria-hidden="true"><rect x="1" y="1" rx="6" pathLength="100"></rect></svg>');
+    const rect = btn.querySelector('rect');
+    const size = () => {
+      rect.setAttribute('width', Math.max(0, btn.offsetWidth - 2));
+      rect.setAttribute('height', Math.max(0, btn.offsetHeight - 2));
+    };
+    size();
+    addEventListener('resize', size);
+    addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      rect.style.strokeDashoffset = String(100 - (max > 0 ? (scrollY / max) * 100 : 0));
+      if (!rect.getAttribute('width') || rect.getAttribute('width') === '0') size();
+    }, { passive: true });
+  })();
+
+  /* ================= Copy email + toast ================= */
+  (function copyEmail() {
+    const mail = document.querySelector('.contact-mail');
+    if (!mail) return;
+    const address = mail.getAttribute('href').replace('mailto:', '');
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn-line copy-mail';
+    btn.innerHTML = 'Copy email <i aria-hidden="true">⧉</i>';
+    const actions = document.querySelector('.contact-actions');
+    (actions || mail.parentElement).appendChild(btn);
+    const toast = document.createElement('div');
+    toast.className = 'toast hud';
+    toast.setAttribute('role', 'status');
+    document.body.appendChild(toast);
+    let t = 0;
+    const say = (msg) => {
+      toast.textContent = msg;
+      toast.classList.add('is-on');
+      clearTimeout(t);
+      t = setTimeout(() => toast.classList.remove('is-on'), 2200);
+    };
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        say('Copied ' + address);
+      } catch {
+        say('Email: ' + address);
+      }
+    });
+  })();
+
   if (!finePointer) return;
+
+  /* Section titles re-scramble on hover */
+  document.querySelectorAll('.section-title').forEach((t) => t.addEventListener('mouseenter', () => decode(t, 600)));
 
   /* ================= Card spotlight + tilt ================= */
   document.querySelectorAll('.work-card').forEach((card) => {

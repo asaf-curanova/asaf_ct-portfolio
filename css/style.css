@@ -411,3 +411,30 @@ body::after { content: ''; position: fixed; inset: 0; z-index: 801; pointer-even
 @media (max-width: 420px) { .nav-section { font-size: 10px; } }
 
 .spark { position: fixed; z-index: 3100; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); pointer-events: none; }
+
+/* ---------- Interaction layer, round 3 ---------- */
+/* Experience timeline rail */
+.exp-list { position: relative; }
+.exp-rail { position: absolute; left: calc(-1 * min(var(--gutter), 34px) + 12px); top: 0; bottom: 0; width: 1px; background: var(--line-strong); }
+.exp-rail i { position: absolute; inset: 0; background: var(--accent); transform: scaleY(0); transform-origin: top; box-shadow: 0 0 12px var(--accent); }
+.exp-row { position: relative; }
+.exp-row::before { content: ''; position: absolute; left: calc(-1 * min(var(--gutter), 34px) + 8px); top: 34px; width: 9px; height: 9px; border-radius: 50%; border: 1px solid var(--line-strong); background: var(--bg); transition: background .4s ease, border-color .4s ease, transform .4s var(--ease); }
+.exp-row.is-passed::before { background: var(--accent); border-color: var(--accent); transform: scale(1.15); }
+.exp-row .exp-date { transition: color .4s ease; }
+.exp-row.is-passed .exp-date { color: var(--text); }
+
+/* Typewriter caret */
+#skillDetailText.is-typing::after { content: '▍'; color: var(--accent); margin-left: 1px; }
+
+/* Parallax layers move smoothly */
+.wc-visual svg, .wc-shots { will-change: transform; }
+
+/* Back-to-top ring */
+.to-top { position: fixed; overflow: visible; }
+.to-top-ring { position: absolute; inset: -1px; width: calc(100% + 2px); height: calc(100% + 2px); pointer-events: none; overflow: visible; }
+.to-top-ring rect { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 100; stroke-dashoffset: 100; }
+
+/* Copy email + toast */
+.copy-mail i { font-style: normal; }
+.toast { position: fixed; left: 50%; bottom: 28px; z-index: 3200; transform: translate(-50%, 16px); opacity: 0; padding: 12px 18px; border: 1px solid var(--accent); border-radius: var(--r); background: var(--bg); color: var(--text); pointer-events: none; transition: opacity .3s ease, transform .4s var(--ease); max-width: calc(100vw - 32px); }
+.toast.is-on { opacity: 1; transform: translate(-50%, 0); }
