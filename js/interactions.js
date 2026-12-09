@@ -414,7 +414,7 @@
     { label: 'Computer vision', cats: ['cv', 'edge'] },
     { label: 'Machine learning', cats: ['cv', 'nlp', 'edge'] },
     { label: 'Healthcare', cats: ['health'] },
-    { label: 'Games', cats: ['game'] },
+    { label: 'Apps & games', cats: ['app', 'game'] },
   ];
   let applyFilter = () => {};
   (function projectFilters() {

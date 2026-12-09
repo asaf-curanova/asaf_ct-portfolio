@@ -246,8 +246,19 @@ section { position: relative; }
 .work-card:hover .wc-shots img:nth-child(2) { transform: translateY(-8px); }
 .work-card:hover .wc-shots img:nth-child(3) { transform: rotate(-10deg) translate(-10px, 8px); }
 
+/* App: ink card with the app's own dark-mode screenshots */
+.has-shots.is-app { background: var(--ink); color: #fff; }
+.is-app .hud, .is-app .wc-top span:last-child { color: rgba(255,255,255,.64); }
+.is-app .wc-desc { color: rgba(255,255,255,.8); }
+.is-app .wc-cta { color: #fff; }
+.is-app .wc-shots { background: rgba(255,255,255,.06); }
+.is-app .wc-shots img { box-shadow: 0 0 0 1px rgba(255,255,255,.16), 0 16px 34px rgba(0,0,0,.55); }
+.is-app .wc-play { background: var(--lime); color: var(--ink); }
+.is-app .wc-play:hover { background: #fff; }
+
 .work-note { padding: 18px 20px; border-radius: var(--r-tile); border: 1.5px dashed var(--line-strong); color: var(--muted); font-size: 14.5px; }
 .work-note .hud { margin-bottom: 4px; }
+@media (min-width: 900px) { .work-note.span-5 { display: flex; flex-direction: column; justify-content: flex-end; } }
 
 /* ---------- About ---------- */
 .about-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--gap); margin-bottom: var(--gap); }

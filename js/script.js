@@ -268,6 +268,25 @@
       fullStack: 'Stack: React 18, TypeScript, Tailwind CSS, Framer Motion, Zustand, Supabase, vite-plugin-pwa, Capacitor (Android), Vitest.',
       link: 'https://kallanum-policeum.pages.dev/',
     },
+    {
+      id: 'safe-to-spend', index: '06', title: 'Safe to Spend — Budgeting and Cash Management',
+      stack: 'Mobile & Web App · Expo · React Native · TypeScript',
+      metrics: [['1 codebase', 'iOS, Android and web'], ['100% offline', 'no account, data stays on the device'], ['2 widgets', 'native home screen widgets']],
+      cols: [
+        ['Idea', 'Most budgeting apps show charts of the past. This one leads with a single forward-looking number: what is left of the monthly budget, divided by the days left in the month. That is what you can safely spend today.'],
+        ['Build', 'An Expo Router app in strict TypeScript. Data lives in SQLite on phones and IndexedDB in the browser behind one storage interface, with a Zustand store as the only writer. All money maths is pure functions over integer minor units, so balances, budgets and goals are always derived and never drift.'],
+        ['Result', 'Live on the web, with Android and iOS apps built from the same code. Logging an expense takes a few taps on a calculator keypad, budgets follow a pay cycle with rollover and a 50/30/20 template, and savings goals are funded by transfers from real accounts.'],
+      ],
+      highlights: [
+        'Home screen widgets on iOS (SwiftUI) and Android (Jetpack Compose) are written in TypeScript and refreshed automatically whenever a transaction, budget or goal changes.',
+        'A custom config plugin makes a tap on the Android widget open the quick-add screen through a deep link, which the widget library does not support out of the box.',
+        'Charts (category donut, daily burn against budget pace, month-over-month bars) are drawn directly in SVG, so they render identically on all three platforms.',
+        'Works in any currency, with light, dark and high-contrast themes, CSV export, JSON backup and restore, and an optional biometric lock.',
+      ],
+      fullStack: 'Stack: Expo SDK 58, React Native, Expo Router, TypeScript, Zustand, expo-sqlite, IndexedDB, react-native-svg, expo-widgets, Cloudflare Pages.',
+      link: 'https://asafct-safe-to-spend.pages.dev/',
+      linkLabel: 'Open app',
+    },
   ];
 
   const overlay = document.getElementById('projectOverlay');
@@ -294,7 +313,14 @@
     poHighlights.innerHTML = p.highlights.map((h) => `<li>${h}</li>`).join('');
     poFullStack.textContent = p.fullStack;
     const poLink = document.getElementById('poLink');
-    if (poLink) { poLink.hidden = !p.link; if (p.link) poLink.href = p.link; }
+    if (poLink) {
+      poLink.hidden = !p.link;
+      if (p.link) {
+        poLink.href = p.link;
+        // The button text is the first node; the arrow icon after it stays.
+        poLink.firstChild.textContent = `${p.linkLabel || 'Play now'} `;
+      }
+    }
     overlay.scrollTop = 0;
   }
   function openProject(id, from) {
