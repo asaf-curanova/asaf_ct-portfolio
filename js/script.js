@@ -275,7 +275,7 @@
       cols: [
         ['Idea', 'Most budgeting apps show charts of the past. This one leads with a single forward-looking number: what is left of the monthly budget, divided by the days left in the month. That is what you can safely spend today.'],
         ['Build', 'An Expo Router app in strict TypeScript. Data lives in SQLite on phones and IndexedDB in the browser behind one storage interface, with a Zustand store as the only writer. All money maths is pure functions over integer minor units, so balances, budgets and goals are always derived and never drift.'],
-        ['Result', 'Live on the web, with Android and iOS apps built from the same code. Logging an expense takes a few taps on a calculator keypad, budgets follow a pay cycle with rollover and a 50/30/20 template, and savings goals are funded by transfers from real accounts.'],
+        ['Result', 'Live on the web and built as an Android app, with iOS targeted by the same code. Logging an expense takes a few taps on a calculator keypad, budgets follow a pay cycle with rollover and a 50/30/20 template, and savings goals are funded by transfers from real accounts.'],
       ],
       highlights: [
         'Home screen widgets on iOS (SwiftUI) and Android (Jetpack Compose) are written in TypeScript and refreshed automatically whenever a transaction, budget or goal changes.',
