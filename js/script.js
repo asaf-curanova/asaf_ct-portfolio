@@ -254,18 +254,20 @@
     {
       id: 'kallanum-policeum', index: '05', title: 'Kallanum Policeum — കള്ളനും പോലീസും',
       stack: 'Game · Progressive Web App · Android',
-      metrics: [['Offline', 'one-phone pass and play'], ['QR join', 'online rooms on separate phones'], ['EN + മലയാളം', 'bilingual interface']],
+      metrics: [['Offline', 'one-phone pass and play'], ['Voice call', 'online rooms joined by QR code'], ['EN + മലയാളം', 'bilingual interface']],
       cols: [
         ['Idea', 'The classic Indian paper-chit game (King, Minister, Police, Soldier, Citizen, Thief), rebuilt as a mobile-first app so a group can play with no paper and no setup.'],
-        ['Build', 'A pure, unit-tested game engine handles secure shuffling, deck fitting, validation and scoring. One-phone mode runs fully offline as an installable PWA; online rooms run on Supabase (Postgres, row-level security, Realtime), with roles dealt and scored on the server.'],
-        ['Result', 'Live on the web and as an Android app. Friends nearby scan the host’s QR code to join, others type a 6-letter room code, and characters, points and round limits are all configurable.'],
+        ['Build', 'A pure, unit-tested game engine handles secure shuffling, deck fitting, validation and scoring. One-phone mode runs fully offline as an installable PWA; online rooms run on Supabase (Postgres, row-level security, Realtime), with roles dealt and scored on the server. Players in a room can talk over a peer-to-peer WebRTC voice call, signalled through the same realtime channel.'],
+        ['Result', 'Live on the web and as an Android app. Friends nearby scan the host’s QR code to join, others type a 6-letter room code, and characters, points and round limits are all configurable. Three hand-drawn themes, led by the bright “Matchbox” look.'],
       ],
       highlights: [
         'Roles are dealt and scored server-side in online rooms, so no player’s phone ever holds the full deal.',
-        'Sound effects are generated with the Web Audio API — no audio files — so the game still works offline.',
+        'Voice call with mic and speaker controls: audio travels directly between phones, never through the game server.',
+        'A sound board, emoji reactions and quick phrases play on every player’s phone at once.',
+        'All 32 sound effects are generated with the Web Audio API — no audio files — so the game still works offline.',
         'Full English and Malayalam interface, with custom characters and rules.',
       ],
-      fullStack: 'Stack: React 18, TypeScript, Tailwind CSS, Framer Motion, Zustand, Supabase, vite-plugin-pwa, Capacitor (Android), Vitest.',
+      fullStack: 'Stack: React 18, TypeScript, Tailwind CSS, Framer Motion, Zustand, Supabase, WebRTC, vite-plugin-pwa, Capacitor (Android), Vitest.',
       link: 'https://kallanum-policeum.pages.dev/',
     },
     {
